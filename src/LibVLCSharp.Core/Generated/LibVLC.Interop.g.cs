@@ -1107,6 +1107,9 @@ namespace LibVLCSharp.Core.Interop
         public static extern void libvlc_set_app_id(libvlc_instance_t* p_instance, [NativeTypeName("const char *")] byte* id, [NativeTypeName("const char *")] byte* version, [NativeTypeName("const char *")] byte* icon);
 
         [DllImport("libvlc", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern int libvlc_add_http_auth_token(libvlc_instance_t* p_instance, [NativeTypeName("const char *")] byte* origin, [NativeTypeName("const char *")] byte* realm, [NativeTypeName("const char *const *")] byte** scopes, [NativeTypeName("size_t")] UIntPtr scope_count, [NativeTypeName("const char *")] byte* token);
+
+        [DllImport("libvlc", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("const char *")]
         public static extern byte* libvlc_get_version();
 
